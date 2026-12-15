@@ -58,11 +58,54 @@ A 0.5 threshold would be wrong here.
   uncorrectable memory error, look like real faults.
 - BGL is public, so any model may have seen it in training.
 - Times were measured from one server with 8 parallel requests.
-- Categories and subcategories are not tested yet.
+
+## Experiment 2: which kind of alert?
+
+The 77 alerts again, now sorted into 41 subcategories (BGL's own tags, rewritten
+as plain-language descriptions) in 8 areas (our own grouping), plus "none of
+these". Scores are averaged per subcategory, because some have 11 near-identical
+messages and most have one.
+
+| System | Subcategory right (95% interval) | Area right, by line |
+|---|---|---|
+| Keywords from the descriptions | 67% (52-80) | 83% |
+| Keywords + other labelled lines | 65% (50-79) | 99% |
+| **Jev, one flat list of 41** | 94% (85-100) | 97% |
+| Jev, area first, then subcategory | 71% (57-84) | 81% |
+| Claude Haiku 5.5, flat list | 93% (83-100) | 95% |
+| GPT-6 Luna with reasoning, flat list | 96% (90-100) | 97% |
+
+- **Flat beats the tree** by 23 points (11 to 37). A wrong turn at the area
+  question cannot be repaired lower down. Adding up the flat answers gives the
+  area right for 99% of lines; asking for the area directly gives 81%.
+- Jev, Haiku and Luna are too close to separate here. Jev took 0.22 s per line,
+  Haiku 0.64 s and Luna 1.6 s.
+- Keywords alone are clearly worse for subcategories.
+
+### When the right subcategory is missing
+
+The correct option was removed, so the right answer was "none of these".
+
+| System | Says "none of these" | Wrong and at least 0.8 sure |
+|---|---|---|
+| Jev | 17% | 16% |
+| Claude Haiku 5.5 | 4% | 34% |
+| GPT-6 Luna with reasoning | 25% | 58% |
+
+No model reliably says "none of these". With all options present, every answer
+at 0.8 or above was right for all three models (Jev 64 lines, Haiku 71, Luna 74).
+The difference shows when the category is missing: Jev's confidence drops most
+often, so a 0.8 cut-off stops more of its wrong answers. Accept at 0.8, and send
+the rest to review as a possible new category.
+
+Limits: the descriptions were written after reading the messages, so all the
+accuracies are optimistic. The 0.8 cut-off was chosen before scoring but checked
+on one dataset only. A neighbouring subcategory is sometimes a fair answer when
+the right one is missing.
 
 ## Run it
 
-Needs Python 3 with numpy. The model calls cost about 0.14 USD in total.
+Needs Python 3 with numpy. The model calls cost about 0.20 USD in total.
 
 ```bash
 mkdir -p data
@@ -72,9 +115,11 @@ python3 prep.py      # log -> distinct messages
 python3 run.py       # build the test set, ask each model
 python3 fewshot.py   # same again with 12 examples; run once, after run.py
 python3 score.py     # compare
+python3 tree.py      # experiment 2
 ```
 
 `data/answers.jsonl` holds every model answer, so after `prep.py` and `run.py`
-rebuild the test set, only the four DeepSeek failures are asked again. Full output: `results.txt`.
+rebuild the test set, only the four DeepSeek failures are asked again. Full output: `results.txt`
+and `tree_results.txt`.
 
 Log data: [Loghub](https://github.com/logpai/loghub) (not included here).

@@ -1,0 +1,36 @@
+jev full bad 0 cost 0.0098 p50 0.22
+jev missing bad 0 cost 0.0097 p50 0.23
+haiku-5.5 full bad 0 cost 0.0089 p50 0.64
+haiku-5.5 missing bad 0 cost 0.0088 p50 0.64
+gpt-6-luna-think full bad 0 cost 0.0085 p50 1.61
+gpt-6-luna-think missing bad 0 cost 0.0142 p50 2.78
+
+system                             lines right  per-category (95%)      area right
+keywords from descriptions            57%       67% (52-80)            83%
+keywords + other labelled lines       74%       65% (50-79)            99%
+jev flat                              96%       94% (85-100)            97%
+jev tree                              78%       71% (57-84)            81%
+haiku flat                            95%       93% (83-100)            95%
+luna reasoning flat                   97%       96% (90-100)            97%
+  jev flat minus jev tree: +23 points [+11, +37]
+  jev flat minus haiku flat: +1 points [-7, +10]
+  jev flat minus luna reasoning flat: -2 points [-12, +6]
+  jev flat minus keywords + other labelled lines: +29 points [+15, +44]
+area: asked directly 81 % | added up from flat leaves 99 %
+
+stop at the deepest level with path >= 0.5
+   all leaves present {'exact': 56, 'no answer': 5, 'WRONG leaf': 5, 'wrong area': 9, 'right area only': 2}
+   correct leaf removed {'right area only': 33, 'WRONG leaf': 27, 'no answer': 6, 'wrong area': 11}
+
+correct leaf removed: what the flat question answers
+   jev                says none  17%   wrong with p>=0.8  16%
+   haiku-5.5          says none   4%   wrong with p>=0.8  34%
+   gpt-6-luna-think   says none  25%   wrong with p>=0.8  58%
+   jev                p>=0.8: 64 lines, 100% right | p<0.8: 13 lines, 77% right
+   haiku-5.5          p>=0.8: 71 lines, 100% right | p<0.8: 6 lines, 33% right
+   gpt-6-luna-think   p>=0.8: 74 lines, 100% right | p<0.8: 3 lines, 33% right
+
+jev flat mistakes
+   0.56 boot_loader -> runtime_assertion | Microloader Assertion
+   0.37 link_training_receive -> none_of_these | MidplaneSwitchController::receiveTrain() iap failed: <NODE>, status=be
+   0.42 cache_internal -> none_of_these | L<N> major internal error

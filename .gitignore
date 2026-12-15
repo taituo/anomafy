@@ -5,3 +5,4 @@ __pycache__/
 probe*.sh
 *.key
 .env
+!data/tree_answers.jsonl
