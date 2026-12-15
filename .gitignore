@@ -1,0 +1,7 @@
+data/*
+!data/answers.jsonl
+!data/results.json
+__pycache__/
+probe*.sh
+*.key
+.env
